@@ -1,0 +1,67 @@
+# Русский алфавит для шифрования
+alphabet = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯX"
+
+# Функция шифрования по алгоритму Вижинера
+def vigenere_encrypt(text, key):
+
+    # Перевод текста в верхний регистр
+    text = text.upper()
+
+    # Перевод ключа в верхний регистр
+    key = key.upper()
+
+    # Пустая строка для результата
+    result = ""
+
+    # Индекс текущей буквы ключа
+    key_index = 0
+
+    # Перебор каждого символа текста
+    for char in text:
+
+        # Проверяем, является ли символ буквой алфавита
+        if char in alphabet:
+
+            # Находим номер буквы текста
+            p = alphabet.index(char)
+
+            # Находим номер буквы ключа
+            current_key_char = key[key_index % len(key)]
+
+            print("Текущий символ ключа:", current_key_char)
+
+            k = alphabet.index(current_key_char)
+            # Вычисляем новую позицию буквы
+            c = (p + k) % len(alphabet)
+
+            # Добавляем зашифрованную букву
+            result += alphabet[c]
+
+            # Переходим к следующей букве ключа
+            key_index += 1
+
+        else:
+            # Если это не буква, добавляем символ без изменений
+            result += char
+
+    # Возвращаем результат шифрования
+    return result
+
+
+# Ввод текста пользователем
+text = input("Введите текст: ")
+
+# Ввод ключа пользователем
+key = input("Введите ключ: ").upper()
+
+for symbol in key:
+    if symbol not in alphabet:
+        print("Ошибка в ключе:", symbol)
+        exit()
+
+# Вызов функции шифрования
+encrypted = vigenere_encrypt(text, key)
+
+# Вывод результата
+print("\nШифртекст:")
+print(encrypted)
