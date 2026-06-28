@@ -330,3 +330,6 @@ k = alphabet.index(current_key_char)
 ```
 
 
+<img width="722" height="967" alt="image" src="https://github.com/user-attachments/assets/d3db4e22-b0de-4e3b-bc8e-0216fd95dc2d" />
+<img width="630" height="618" alt="image" src="https://github.com/user-attachments/assets/f7ec8ffa-39a0-4702-acf1-21978afc3d5e" />
+
